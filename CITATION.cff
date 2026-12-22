@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below and credit Azizul Abedin Azmi."
+type: software
+title: "Earthquake Risk Forecaster: does machine learning beat counting in yearly earthquake risk maps?"
+authors:
+  - family-names: "Azmi"
+    given-names: "Azizul Abedin"
+    orcid: "https://orcid.org/0009-0003-5269-6900"
+version: 1.0.0
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/azizulabedinazmi/Earthquake-Risk-Forecaster"
+url: "https://earthquake-risk-forecaster.vercel.app"
+keywords:
+  - earthquake forecasting
+  - seismic risk
+  - smoothed seismicity
+  - gradient boosting
+  - baselines
+  - model evaluation
