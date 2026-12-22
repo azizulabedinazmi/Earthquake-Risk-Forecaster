@@ -1,0 +1,21 @@
+\section{Introduction}\label{sec:intro}
+
+Earthquakes cannot be predicted in the everyday sense of the word: no method gives a reliable day, place and size~\citep{geller1997}. Forecasts promise less. They give the
+probability that an earthquake above some size happens in an area within a period, and they can be tested~\citep{jordan2011}.
+
+A common exercise in machine learning makes such a forecast from a public catalogue: divide the world into cells, describe each cell by its past earthquakes, and train a classifier to
+say which cells will be hit next year. The scores look excellent. In the version that prompted this work, the riskiest 5\% of cells held 79\% of the cells hit in unseen years. But most of the planet
+almost never has a large earthquake, and the places that do have them keep having them. A high score is therefore easy to get, and the score alone does not say what the
+learning added.
+
+We asked how much a trained model improves on counting past earthquakes, and where its score comes from. We fixed six hypotheses before training and tested once on eight
+later years. Our contributions:
+
+\begin{enumerate}
+  \item \textbf{A fair ladder of baselines.} Boosted trees capture \CapTrees{} of the hit cells in the riskiest 5\% of the map. Counting captures \CapCount{} and smoothed counting
+  \CapSmooth. The trees win only on the quality of the probabilities (\cref{sec:results}).
+  \item \textbf{Where the score comes from.} \oftenShareCaught{} of the captured hits lie in \oftenCells{} cells that had been hit in at least one of every ten past years. In cells with no M5.5+ since 1973 the map
+  captured none of \GNewHits{} hits (\cref{sec:analysis}).
+  \item \textbf{Two corrections to the headline number.} Removing aftershocks lowers capture by \DFive{} points, and replacing 5\% of the cells by 5\% of the Earth's surface lowers it by \DSix.
+  \item \textbf{A forecast that can fail.} The map for 2027 is published before 2027 begins, with a checksum and a rule for scoring it (\cref{sec:next}).
+\end{enumerate}

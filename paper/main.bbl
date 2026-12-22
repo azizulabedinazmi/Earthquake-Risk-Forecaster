@@ -1,0 +1,191 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Geller et~al.(1997)Geller, Jackson, Kagan, and Mulargia]{geller1997}
+Robert~J. Geller, David~D. Jackson, Yan~Y. Kagan, and Francesco Mulargia.
+\newblock {Earthquakes Cannot Be Predicted}.
+\newblock \emph{Science}, 275\penalty0 (5306):\penalty0 1616, 1997.
+\newblock \doi{10.1126/science.275.5306.1616}.
+
+\bibitem[Jordan et~al.(2011)Jordan, Chen, Gasparini, Madariaga, Main,
+  Marzocchi, Papadopoulos, Sobolev, et~al.]{jordan2011}
+Thomas~H. Jordan, Yun-Tai Chen, Paolo Gasparini, Raul Madariaga, Ian Main,
+  Warner Marzocchi, Gerassimos Papadopoulos, Gennady Sobolev, et~al.
+\newblock {Operational Earthquake Forecasting: State of Knowledge and
+  Guidelines for Utilization}.
+\newblock \emph{Annals of Geophysics}, 54\penalty0 (4):\penalty0 2, 2011.
+\newblock \doi{10.4401/ag-5350}.
+
+\bibitem[Frankel(1995)]{frankel1995}
+A.~Frankel.
+\newblock {Mapping Seismic Hazard in the Central and Eastern United States}.
+\newblock \emph{Seismological Research Letters}, 66\penalty0 (4):\penalty0
+  8--21, 1995.
+\newblock \doi{10.1785/gssrl.66.4.8}.
+
+\bibitem[Kagan and Jackson(2000)]{kagan2000}
+Y.~Y. Kagan and D.~D. Jackson.
+\newblock {Probabilistic forecasting of earthquakes}.
+\newblock \emph{Geophysical Journal International}, 143\penalty0 (2):\penalty0
+  438--453, 2000.
+\newblock \doi{10.1046/j.1365-246x.2000.01267.x}.
+
+\bibitem[Helmstetter et~al.(2007)Helmstetter, Kagan, and
+  Jackson]{helmstetter2007}
+A.~Helmstetter, Y.~Y. Kagan, and D.~D. Jackson.
+\newblock {High-resolution Time-independent Grid-based Forecast for M$\geq$5
+  Earthquakes in California}.
+\newblock \emph{Seismological Research Letters}, 78\penalty0 (1):\penalty0
+  78--86, 2007.
+\newblock \doi{10.1785/gssrl.78.1.78}.
+
+\bibitem[Werner et~al.(2011)Werner, Helmstetter, Jackson, and
+  Kagan]{werner2011}
+M.~J. Werner, A.~Helmstetter, D.~D. Jackson, and Y.~Y. Kagan.
+\newblock {High-Resolution Long-Term and Short-Term Earthquake Forecasts for
+  California}.
+\newblock \emph{Bulletin of the Seismological Society of America}, 101\penalty0
+  (4):\penalty0 1630--1648, 2011.
+\newblock \doi{10.1785/0120090340}.
+
+\bibitem[Kagan and Jackson(2011)]{kagan2010}
+Yan~Y. Kagan and David~D. Jackson.
+\newblock {Global earthquake forecasts}.
+\newblock \emph{Geophysical Journal International}, 184\penalty0 (2):\penalty0
+  759--776, 2011.
+\newblock \doi{10.1111/j.1365-246x.2010.04857.x}.
+
+\bibitem[Bird et~al.(2015)Bird, Jackson, Kagan, Kreemer, and Stein]{bird2015}
+P.~Bird, D.~D. Jackson, Y.~Y. Kagan, C.~Kreemer, and R.~S. Stein.
+\newblock {GEAR1: A Global Earthquake Activity Rate Model Constructed from
+  Geodetic Strain Rates and Smoothed Seismicity}.
+\newblock \emph{Bulletin of the Seismological Society of America}, 105\penalty0
+  (5):\penalty0 2538--2554, 2015.
+\newblock \doi{10.1785/0120150058}.
+
+\bibitem[Schorlemmer et~al.(2018)Schorlemmer, Werner, Marzocchi, Jordan, Ogata,
+  Jackson, Mak, Rhoades, et~al.]{schorlemmer2018}
+Danijel Schorlemmer, Maximilian~J. Werner, Warner Marzocchi, Thomas~H. Jordan,
+  Yosihiko Ogata, David~D. Jackson, Sum Mak, David~A. Rhoades, et~al.
+\newblock {The Collaboratory for the Study of Earthquake Predictability:
+  Achievements and Priorities}.
+\newblock \emph{Seismological Research Letters}, 89\penalty0 (4):\penalty0
+  1305--1313, 2018.
+\newblock \doi{10.1785/0220180053}.
+
+\bibitem[Strader et~al.(2017)Strader, Schneider, and Schorlemmer]{strader2017}
+Anne Strader, Max Schneider, and Danijel Schorlemmer.
+\newblock {Prospective and retrospective evaluation of five-year earthquake
+  forecast models for California}.
+\newblock \emph{Geophysical Journal International}, 211\penalty0 (1):\penalty0
+  239--251, 2017.
+\newblock \doi{10.1093/gji/ggx268}.
+
+\bibitem[Molchan(1991)]{molchan1991}
+George~M. Molchan.
+\newblock {Structure of optimal strategies in earthquake prediction}.
+\newblock \emph{Tectonophysics}, 193\penalty0 (4):\penalty0 267--276, 1991.
+\newblock \doi{10.1016/0040-1951(91)90336-q}.
+
+\bibitem[Zechar and Jordan(2008)]{zechar2008}
+J.~Douglas Zechar and Thomas~H. Jordan.
+\newblock {Testing alarm-based earthquake predictions}.
+\newblock \emph{Geophysical Journal International}, 172\penalty0 (2):\penalty0
+  715--724, 2008.
+\newblock \doi{10.1111/j.1365-246x.2007.03676.x}.
+
+\bibitem[Rhoades et~al.(2011)Rhoades, Schorlemmer, Gerstenberger,
+  Christophersen, Zechar, and Imoto]{rhoades2011}
+David~A. Rhoades, Danijel Schorlemmer, Matthew~C. Gerstenberger, Annemarie
+  Christophersen, J.~Douglas Zechar, and Masajiro Imoto.
+\newblock {Efficient testing of earthquake forecasting models}.
+\newblock \emph{Acta Geophysica}, 59\penalty0 (4):\penalty0 728--747, 2011.
+\newblock \doi{10.2478/s11600-011-0013-5}.
+
+\bibitem[DeVries et~al.(2018)DeVries, Vi{\'e}gas, Wattenberg, and
+  Meade]{devries2018}
+Phoebe M.~R. DeVries, Fernanda Vi{\'e}gas, Martin Wattenberg, and Brendan~J.
+  Meade.
+\newblock {Deep learning of aftershock patterns following large earthquakes}.
+\newblock \emph{Nature}, 560\penalty0 (7720):\penalty0 632--634, 2018.
+\newblock \doi{10.1038/s41586-018-0438-y}.
+
+\bibitem[Mignan and Broccardo(2019)]{mignan2019}
+Arnaud Mignan and Marco Broccardo.
+\newblock {One neuron versus deep learning in aftershock prediction}.
+\newblock \emph{Nature}, 574\penalty0 (7776):\penalty0 E1--E3, 2019.
+\newblock \doi{10.1038/s41586-019-1582-8}.
+
+\bibitem[Beroza et~al.(2021)Beroza, Segou, and Mostafa~Mousavi]{beroza2021}
+Gregory~C. Beroza, Margarita Segou, and S.~Mostafa~Mousavi.
+\newblock {Machine learning and earthquake forecasting—next steps}.
+\newblock \emph{Nature Communications}, 12\penalty0 (1):\penalty0 4761, 2021.
+\newblock \doi{10.1038/s41467-021-24952-6}.
+
+\bibitem[Kaufman et~al.(2012)Kaufman, Rosset, Perlich, and
+  Stitelman]{kaufman2012}
+Shachar Kaufman, Saharon Rosset, Claudia Perlich, and Ori Stitelman.
+\newblock {Leakage in data mining}.
+\newblock \emph{ACM Transactions on Knowledge Discovery from Data}, 6\penalty0
+  (4):\penalty0 1--21, 2012.
+\newblock \doi{10.1145/2382577.2382579}.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023}
+Sayash Kapoor and Arvind Narayanan.
+\newblock {Leakage and the reproducibility crisis in machine-learning-based
+  science}.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Roberts et~al.(2017)Roberts, Bahn, Ciuti, Boyce, Elith,
+  Guillera-Arroita, Hauenstein, Lahoz-Monfort, et~al.]{roberts2017}
+David~R. Roberts, Volker Bahn, Simone Ciuti, Mark~S. Boyce, Jane Elith,
+  Gurutzeta Guillera-Arroita, Severin Hauenstein, Jos{\'e}~J. Lahoz-Monfort,
+  et~al.
+\newblock {Cross-validation strategies for data with temporal, spatial,
+  hierarchical, or phylogenetic structure}.
+\newblock \emph{Ecography}, 40\penalty0 (8):\penalty0 913--929, 2017.
+\newblock \doi{10.1111/ecog.02881}.
+
+\bibitem[{U.S. Geological Survey}(2017)]{comcat}
+{U.S. Geological Survey}.
+\newblock {Advanced National Seismic System (ANSS) Comprehensive Catalog}.
+\newblock U.S. Geological Survey, 2017.
+\newblock URL \url{https://doi.org/10.5066/F7MS3QZH}.
+\newblock Accessed 23 December 2026.
+
+\bibitem[Friedman(2001)]{friedman2001}
+Jerome~H. Friedman.
+\newblock {Greedy function approximation: A gradient boosting machine.}
+\newblock \emph{The Annals of Statistics}, 29\penalty0 (5):\penalty0
+  1189--1232, 2001.
+\newblock \doi{10.1214/aos/1013203451}.
+
+\bibitem[Pedregosa et~al.(2012)Pedregosa, Varoquaux, Gramfort, Michel, Thirion,
+  Grisel, Blondel, M{\"u}ller, et~al.]{pedregosa2011}
+Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand
+  Thirion, Olivier Grisel, Mathieu Blondel, Andreas M{\"u}ller, et~al.
+\newblock {Scikit-learn: Machine Learning in Python}.
+\newblock \emph{arXiv preprint arXiv:1201.0490}, 2012.
+
+\bibitem[Gardner and Knopoff(1974)]{gardner1974}
+J.~K. Gardner and L.~Knopoff.
+\newblock {Is the sequence of earthquakes in Southern California, with
+  aftershocks removed, Poissonian?}
+\newblock \emph{Bulletin of the Seismological Society of America}, 64\penalty0
+  (5):\penalty0 1363--1367, 1974.
+\newblock \doi{10.1785/bssa0640051363}.
+
+\bibitem[Ogata(1988)]{ogata1988}
+Yosihiko Ogata.
+\newblock {Statistical Models for Earthquake Occurrences and Residual Analysis
+  for Point Processes}.
+\newblock \emph{Journal of the American Statistical Association}, 83\penalty0
+  (401):\penalty0 9--27, 1988.
+\newblock \doi{10.1080/01621459.1988.10478560}.
+
+\end{thebibliography}

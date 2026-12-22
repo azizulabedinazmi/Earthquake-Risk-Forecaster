@@ -1,0 +1,91 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{doi}
+\usepackage{xcolor}
+\usepackage{cleveref}
+\usepackage{float}
+\usepackage{stfloats}
+\usepackage{flushend}
+\usepackage{preprint}
+
+% Every result comes from the project's code: an export script writes
+% generated/numbers.tex (one \newcommand per number, letters-only names).
+% Never type a result by hand. \res{Name} prints a red [Name] if a macro is missing.
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\newcommand{\nPassedCap}{Two}
+\newcommand{\AblNinetyAbs}{0.8}
+\newcommand{\res}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{\textcolor{red}{[#1]}}\fi}
+
+% Notes to the author: kept in the source, hidden in the PDF. \showdraftnotestrue shows them.
+\newif\ifshowdraftnotes
+\showdraftnotesfalse
+\newcommand{\draftnote}[1]{\ifshowdraftnotes\textcolor{ppsun}{[Draft note: #1]}\else\ignorespaces\fi}
+
+\title{The Map Remembers, It Does Not Foresee: Machine Learning Barely Beats Counting in Yearly Earthquake Risk Maps}
+
+\author{\href{https://orcid.org/0009-0003-5269-6900}{\includegraphics[scale=0.06]{logos/orcid.pdf}\hspace{1mm}Azizul Abedin Azmi}
+}
+
+\date{December 2026}
+
+\renewcommand{\headeright}{Preprint}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\shorttitle}{The map remembers, it does not foresee}
+\renewcommand{\ppsubtitle}{A test on eight unseen years, and a map for 2027 published before the year begins}
+\renewcommand{\ppcategory}{physics.geo-ph}
+\renewcommand{\pplinks}{%
+  \pplink{\faGithub}{https://github.com/azizulabedinazmi/Earthquake-Risk-Forecaster}{Earthquake-Risk-Forecaster}%
+  \qquad\pplink{\faKaggle}{https://www.kaggle.com/code/azizulabedinazmi/earthquake-risk-forecaster}{Kaggle notebook}%
+  \qquad\pplink{\faGlobe}{https://earthquake-risk-forecaster.vercel.app}{Interactive globe}}
+\renewcommand{\ppkeywords}{earthquake forecasting; seismic risk; smoothed seismicity; gradient boosting; baselines; evaluation}
+
+\hypersetup{
+  pdftitle={The Map Remembers, It Does Not Foresee: Machine Learning Barely Beats Counting in Yearly Earthquake Risk Maps},
+  pdfauthor={Azizul Abedin Azmi},
+  pdfkeywords={earthquake forecasting, seismic risk, smoothed seismicity, gradient boosting, baselines, evaluation},
+}
+
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\ppfront{
+\maketitle
+\begin{abstract}
+Nobody can predict the day and place of an earthquake, but a yearly risk map can say which places will probably have one. Such maps score well, and we ask how much of
+the score is learned. We cut the world into \nCells{} cells of $2\times2$ degrees, train boosted trees on the USGS catalogue, and test them on 2018 to 2025 against baselines, with
+six hypotheses fixed in advance. The riskiest 5\% of cells hold \CapTrees{} of the cells hit by a magnitude 5.5+ earthquake. Counting each cell's past earthquakes, with no learning, gives
+\CapCount, and smoothing those counts \CapSmooth; neither differs measurably from the trees. The trees give better probabilities, by \GainTC{} bits per hit cell over counting and \GainTS{} over
+smoothing. The score comes from places that are hit again and again: \GNewHits{} hits fell in cells with no such earthquake since 1973, and the riskiest 5\% held none of them. The degree
+grid adds \DSix{} points, because its cells shrink towards the poles. Two of the six hypotheses passed. We publish a map for 2027 before the year begins, with a checksum and a scoring rule,
+one notebook that reproduces every number, and an interactive globe.
+\end{abstract}
+}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_analysis}
+\input{sections/08_limitations}
+\input{sections/09_conclusion}
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

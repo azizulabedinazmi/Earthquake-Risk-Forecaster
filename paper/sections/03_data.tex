@@ -1,0 +1,14 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Catalogue.}
+We use the USGS Comprehensive Catalog~\citep{comcat}: every event typed as an earthquake with magnitude 5.0 or more, worldwide, at any depth, from 1 January 1973 to 22 December 2026. The copy was downloaded on 23
+December 2026 and frozen. It holds \nEvents{} earthquakes, \nBig{} of them M5.5+.
+
+\paragraph{Grid and label.}
+The Earth is divided into \nCells{} cells of $2\times2$ degrees. A cell is \emph{hit} in a year if at least one M5.5+ earthquake has its epicentre there. Between 1973 and 2017 only \cellsEver{}
+cells were ever hit. In the test years \hitMinTest{} to \hitMaxTest{} cells were hit per year, \hitRateTest{} of the grid, by \nBigTest{} earthquakes. A map that always says ``no'' is right more than 98\% of the
+time, so we do not report accuracy.
+
+\paragraph{Split.}
+Years 2000 to 2014 are for training (\nHitTrain{} hit cells), 2015 to 2017 for choosing settings (\nHitVal), and 2018 to 2025 for the test (\nHitTest). The year 2026 lacks its last nine days; we score it separately and
+base no decision on it.

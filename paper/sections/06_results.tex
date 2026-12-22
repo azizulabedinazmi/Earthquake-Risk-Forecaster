@@ -1,0 +1,66 @@
+\section{Results}\label{sec:results}
+
+\begin{ppkeybox}[Key result]
+\small The riskiest 5\% of the map holds \CapTrees{} of the hit cells in eight unseen years. Counting past earthquakes, with no learning, gives \CapCount. In places with no M5.5+ earthquake since 1973, the riskiest 5\%
+held none of \GNewHits{} hits.
+\end{ppkeybox}
+
+\Cref{tab:results} compares the six maps and \cref{tab:verdicts} lists the hypotheses. \nPassedCap{} of six passed.
+
+
+\begin{table}[!ht]
+  \centering
+  \caption{Hypotheses fixed before training, and outcomes. Values are capture (H1) or differences in capture, in percentage points, with 95\% intervals.}
+  \label{tab:verdicts}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lp{0.46\linewidth}lc@{}}
+    \toprule
+    & Claim (bar) & Result & Outcome \\
+    \midrule
+    H1 & Top 5\% holds the hits ($\geq75$) & \CapTrees{} [\CapTreesLo, \CapTreesHi] & \VerdictHOne \\
+    \pprowtint H2 & Trees beat counting ($\geq2$) & \DTwo{} [\DTwoLo, \DTwoHi] & \VerdictHTwo \\
+    H3 & Trees beat smoothing ($\geq1$) & \DThree{} [\DThreeLo, \DThreeHi] & \VerdictHThree \\
+    \pprowtint H4 & Small quakes help ($\geq1$) & \DFour{} [\DFourLo, \DFourHi] & \VerdictHFour \\
+    H5 & Aftershocks flatter ($\geq5$) & \DFive{} [\DFiveLo, \DFiveHi] & \VerdictHFive \\
+    \pprowtint H6 & The grid flatters ($\geq2$) & \DSix{} [\DSixLo, \DSixHi] & \VerdictHSix \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{H1: the map works.}
+The riskiest 5\% of cells held \CapTrees{} of the hit cells, close to the 79\% that prompted this study. The riskiest 1\% already held \CurveOne, and the riskiest 10\% held \CurveTen. In the unfinished year 2026 the figure is \CapLastTrees{} of
+\hitsLast{} hit cells.
+
+\paragraph{H2 and H3: the ranking is not learned.}
+Counting captured \CapCount, and the trees added \DTwo{} points with an interval that includes zero. Against smoothed counting the difference is \DThree. Over the whole range of map sizes in \cref{fig:curve} the three curves can
+hardly be told apart. Counting falls behind only above 10\% of the cells, where it runs out of cells with any history.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.93\linewidth]{figures/fig_curve.pdf}
+  \caption{Share of hits inside the map for every map size. The three curves lie on top of each other until counting runs out of cells that were ever hit.}
+  \label{fig:curve}
+\end{figure}
+
+\paragraph{The probabilities are better.}
+The trees do improve on both baselines when every probability counts: by \GainTC{} bits per hit cell over counting (\GainTCLo{} to \GainTCHi) and by \GainTS{} over smoothed counting (\GainTSLo{} to \GainTSHi). \Cref{fig:calibration} shows why. Counting
+gives one probability to all cells without history and is far too cautious about the cells that are hit most often. The trees stay close to the diagonal from 1\% to 70\%.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.93\linewidth]{figures/fig_calibration.pdf}
+  \caption{Calibration on the test years: the chance the map gave against the share of cells that were hit, on logarithmic scales.}
+  \label{fig:calibration}
+\end{figure}
+
+\paragraph{H4: small earthquakes add little here.}
+Adding M5.0 to 5.4 raised capture by \DFour{} points, below the bar of one point, with an interval that includes zero. It did add \GainST{} bits per hit cell (\GainSTLo{} to \GainSTHi). In California, much smaller earthquakes were
+useful~\citep{helmstetter2007,werner2011}; a global catalogue cannot offer those.
+
+\paragraph{H5: aftershocks are not the trick.}
+Of the hit cells, \mainShare{} had at least one mainshock. Capture for those is \CapMTrees, a drop of \DFive{} points where we had expected five or more.
+
+\paragraph{H6: the degree grid flatters.}
+A $2\times2$ degree cell covers less ground the closer it lies to a pole. The riskiest 5\% of cells covers \TopSurface{} of the Earth's surface. Held to 5\% of the surface, the trees capture \CapATrees{} and counting \CapACount. Results on a degree
+grid should state the surface as well as the share of cells.

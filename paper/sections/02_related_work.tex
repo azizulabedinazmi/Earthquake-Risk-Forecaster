@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+  \centering
+  \caption{The six maps on the test years 2018 to 2025. Capture is the share of hit cells inside the riskiest 5\% of cells, and bits is the information gain per hit cell over the first row, both with 95\% bootstrap intervals over $10\times10$ degree
+  blocks. Expected is the mean number of hit cells per year that the map gave; the observed mean is \meanHitsTest.}
+  \label{tab:results}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Map & Capture (\%) & Bits per hit cell & ROC AUC & Average precision & Expected \\
+    \midrule
+    Every place equal & 5.0 & 0 & \AucArea & \ApArea & \ExpArea \\
+    \pprowtint Counting & \CapCount{} [\CapCountLo, \CapCountHi] & \BitsCount{} [\BitsCountLo, \BitsCountHi] & \AucCount & \ApCount & \ExpCount \\
+    Smoothed counting & \CapSmooth{} [\CapSmoothLo, \CapSmoothHi] & \BitsSmooth{} [\BitsSmoothLo, \BitsSmoothHi] & \AucSmooth & \ApSmooth & \ExpSmooth \\
+    \pprowtint Logistic regression & \CapLogit{} [\CapLogitLo, \CapLogitHi] & \BitsLogit{} [\BitsLogitLo, \BitsLogitHi] & \AucLogit & \ApLogit & \ExpLogit \\
+    \textbf{Boosted trees (main)} & \textbf{\CapTrees} [\CapTreesLo, \CapTreesHi] & \textbf{\BitsTrees} [\BitsTreesLo, \BitsTreesHi] & \AucTrees & \ApTrees & \ExpTrees \\
+    \pprowtint Trees with small earthquakes & \CapSmall{} [\CapSmallLo, \CapSmallHi] & \BitsSmall{} [\BitsSmallLo, \BitsSmallHi] & \AucSmall & \ApSmall & \ExpSmall \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Smoothed seismicity.}
+Using past earthquakes to map future ones is an old idea. \citet{frankel1995} smoothed the locations of past earthquakes to map seismic hazard in the central and eastern United States.
+\citet{kagan2000} forecast M5.8 and larger earthquakes for the whole Earth from smoothed past seismicity, and set aside 1\% of all earthquakes as ``surprises'' in areas with none since 1977; \cref{sec:analysis} measures the same
+quantity on our grid. \citet{helmstetter2007} and \citet{werner2011} showed that small earthquakes help to locate large ones in California, and \citet{kagan2010} extended smoothed forecasts to a global
+0.5 degree grid. GEAR1 blends smoothed seismicity with strain rates measured by satellite positioning, and the blend beats both of its parents~\citep{bird2015}.
+
+\paragraph{Testing forecasts.}
+The Collaboratory for the Study of Earthquake Predictability runs forecasts against earthquakes that have not happened yet~\citep{schorlemmer2018,strader2017}. Our capture score is one point on the Molchan
+diagram, which plots the share of missed events against the share of space and time under alarm~\citep{molchan1991,zechar2008}. The gain in bits is the information gain used to compare
+forecasts~\citep{rhoades2011}.
+
+\paragraph{Machine learning and simple baselines.}
+\citet{devries2018} trained a deep network to forecast where aftershocks fall. \citet{mignan2019} reached the same score with a logistic regression that has two free parameters. \citet{beroza2021} suggest that
+machine learning may help forecasting most through better catalogues. Scores also rise when information about the test period leaks into training~\citep{kaufman2012,kapoor2023}, so data ordered in time should
+be split by time~\citep{roberts2017}.

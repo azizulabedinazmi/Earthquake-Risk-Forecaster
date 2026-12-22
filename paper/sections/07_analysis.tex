@@ -1,0 +1,70 @@
+\section{Analysis}\label{sec:analysis}
+
+The research plan did not include the first three analyses below, so they are exploratory.
+
+\paragraph{The map remembers.}
+\Cref{fig:groups} sorts the \nHitTest{} hits by how often the cell had been hit before. Cells hit in at least three of ten past years were hit again \GOftenRate{} of the time, and the map captured \GOftenTrees{} of those hits. For cells hit in one to
+three of ten years it captured \GSomeTrees, and for rarer ones \GRareTrees. In the \GNewCells{} cells without a single M5.5+ since 1973, \GNewHits{} were hit, \newShare{} of all hits, and none was captured by any of our maps. They
+hold \newEventShare{} of the M5.5+ earthquakes, more than the 1\% that \citet{kagan2000} allowed for surprises, although their magnitude threshold and smoothing differ.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_groups.pdf}
+  \caption{Hit cells of the test years by how often the cell had been hit since 1973, and the share captured by the boosted trees.}
+  \label{fig:groups}
+\end{figure}
+
+The maps are not blind there. Among cells without history the trees still rank the hit cells above others with an AUC of \NewAucTrees{} (smoothed counting \NewAucSmooth, surface alone \NewAucArea), because new places tend to lie near old ones. But only \GNewRate{} of these cells are
+hit in a year, so they rank below more than 810 others.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/fig_misses.pdf}
+  \caption{The \nSeven{} earthquakes of M7 or more in 2018 to 2025. Pale blue: the 810 cells with the highest average risk over the eight years. Each earthquake is judged against the map of its own year.}
+  \label{fig:misses}
+\end{figure*}
+
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/fig_map2027.pdf}
+  \caption{The forecast for 2027: the chance of at least one M5.5+ earthquake in each $2\times2$ degree cell.}
+  \label{fig:next}
+\end{figure*}
+
+\newpage
+\paragraph{What the features carry.}
+\Cref{tab:ablation} removes parts of the main model. The three long averages alone do as well as all nine features. Without them, or without the cell's own history, capture falls by six to nine points. Starting the history in 1990 costs \AblNinetyAbs{} points, with
+an interval that includes zero. What matters is a long memory of the place itself.
+
+\begin{table}[H]
+  \centering
+  \caption{Main model with fewer features or a shorter history. Differences in capture against the full model, in points, with paired 95\% intervals.}
+  \label{tab:ablation}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Features & Capture & Difference \\
+    \midrule
+    All nine & \AblAll & \\
+    \pprowtint Long averages only & \AblLong & \AblLongD{} [\AblLongLo, \AblLongHi] \\
+    Own cell only & \AblOwn & \AblOwnD{} [\AblOwnLo, \AblOwnHi] \\
+    \pprowtint Last one and five years only & \AblShort & \AblShortD{} [\AblShortLo, \AblShortHi] \\
+    Neighbours only & \AblNear & \AblNearD{} [\AblNearLo, \AblNearHi] \\
+    \pprowtint History from 1990 & \AblNinety & \AblNinetyD{} [\AblNinetyLo, \AblNinetyHi] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The large earthquakes it missed.}
+Of \nSeven{} earthquakes of M7 or more, \nSevenMissed{} fell outside the riskiest 5\% of their year (\cref{fig:misses}). Of the \nSevenHalf{} of M7.5 or more, \CapSevenHalf{} fell inside, against \eventInside{} of all M5.5+ earthquakes. The
+M\MagTurkey{} earthquake in T\"urkiye in February 2023 struck a cell with \BeforeTurkey{} earlier M5.5+ earthquakes, a forecast chance of \ProbTurkey{} and rank \RankTurkey. The M\MagPeru{} earthquake in northern Peru in 2019 struck a cell ranked \RankPeru. Continental faults with long
+quiet periods are where 50 years of counting says least.
+
+\section{A map for 2027}\label{sec:next}
+
+The plan said to refit the map with the lowest validation log loss on 2000 to 2025 and to publish its forecast for 2027. That is the version with small earthquakes. \Cref{fig:next} shows it. It expects \ExpNext{} hit cells; if cells were independent, 95\% of
+years would fall between \LoNext{} and \HiNext, and since earthquakes cluster, the true range is wider. The highest chance in any cell is \MaxNext.
+
+The file \texttt{forecast\_2027.csv} in the repository lists every cell. Its SHA-256 checksum begins with \texttt{\ShaNextShort}. The scoring rule is the one used here: count the hit cells of 2027 and the share inside
+the 810 listed as the top 5\%. The forecast fails if the share is below 75\%. By its own probabilities the map expects \InNext. The notebook contains the scoring function.

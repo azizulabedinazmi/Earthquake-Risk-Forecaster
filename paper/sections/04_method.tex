@@ -1,0 +1,19 @@
+\section{Method}\label{sec:method}
+
+\paragraph{Features.}
+For a cell and a year we compute three numbers from earlier years only: the average number of M5.5+ earthquakes per year since 1973, the number last year, and the average over the last five years. We compute the same three after
+smoothing the yearly counts over the neighbours with a Gaussian kernel of 250\,km and of 700\,km. Distances run along the sphere and each earthquake keeps a total weight of one, so the map has no edge at the date line. That gives nine features. As a leak test we replaced all counts from 2018 on by
+random numbers and confirmed that the features of 2018 did not change.
+
+\paragraph{Models.}
+Six maps, from no knowledge to trees (\cref{tab:results}):
+\begin{enumerate}
+  \item \textbf{Every place equal.} Risk in proportion to a cell's surface.
+  \item \textbf{Counting.} The cell's own average so far.
+  \item \textbf{Smoothed counting.} The same average after one Gaussian kernel. Its width, chosen from six values by log loss on the training years, is \KernelKm\,km.
+  \item \textbf{Logistic regression} on the logarithms of the nine features.
+  \item \textbf{Boosted trees}, the main model: gradient boosting~\citep{friedman2001} in the histogram version of scikit-learn~\citep{pedregosa2011}, 90 trees on the nine features. The validation years chose a
+  learning rate of \LR, \Leaves{} leaves per tree and at least \LeafSize{} samples per leaf.
+  \item \textbf{Trees with small earthquakes.} Model~5 plus the same nine features for M5.0 to 5.4.
+\end{enumerate}
+Maps 2 and 3 become probabilities through a logistic regression on the log rate, fitted on the training years. This leaves their ranking of cells unchanged.

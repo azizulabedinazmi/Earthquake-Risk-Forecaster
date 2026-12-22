@@ -1,0 +1,18 @@
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Scores.}
+The main score is \emph{capture}: the share of hit cells that lie inside the riskiest 5\% of cells, which is 810 cells. Each year is ranked on its own and the eight years are pooled. Cells that tie at the edge share the remaining places. We also report
+ROC AUC, average precision, and the information gain per hit cell over the ``every place equal'' map, in bits. Capture sees only the ranking around one cut; the information gain judges every probability.
+
+\paragraph{Uncertainty.}
+Neighbouring cells and successive years are not independent. Intervals come from 2,000 bootstrap samples of $10\times10$ degree blocks that keep all eight years of a block together. Differences between two maps use the same
+samples for both.
+
+\paragraph{Hypotheses.}
+We wrote six hypotheses and their pass rules into the repository's research plan before training (\cref{tab:verdicts}). H1 repeats the result that prompted the work. H2 to H4 need a minimum gain in capture and a
+paired interval above zero. H5 compares all hit cells with those hit by a mainshock, after removing foreshocks and aftershocks from the M5.0+ catalogue with the windows of \citet{gardner1974}. H6 compares 5\% of the cells with 5\% of the Earth's
+surface, filled in order of risk per square kilometre.
+
+\paragraph{Changes after the first run.}
+We pinned scikit-learn to version 1.6.1 and rounded the smoothed features to nine decimals, so that every computer gives the same numbers. The first run, with version 1.10.0, gave the main model a capture of 80.5\%, and
+the same hypotheses passed and failed.
