@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquake Risk Forecaster: how risky is your part of the world?</title>
+<meta name="description" content="Spin the globe. See which parts of the world will probably have a strong earthquake next year, watch eight years of forecasts meet reality, and try to beat the map.">
+<link rel="canonical" href="https://earthquake-risk-forecaster.vercel.app/">
+<meta property="og:url" content="https://earthquake-risk-forecaster.vercel.app/">
+<meta property="og:title" content="Where will the strong earthquakes of 2027 be?">
+<meta property="og:description" content="A risk map made before the year began, on a globe you can spin. Check your city, then try to beat the map with ten pins.">
+<meta property="og:image" content="https://earthquake-risk-forecaster.vercel.app/social_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b14'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%231d2c47'/%3E%3Cpath d='M4 16h7l3-7 4 14 3-7h7' fill='none' stroke='%23f08a1d' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family:Chakra; src:url(cp500.woff2) format("woff2"); font-weight:500; font-display:swap } @font-face { font-family:Chakra; src:url(cp700.woff2) format("woff2"); font-weight:700; font-display:swap }
+:root { --bg:#03060d; --line:#6fb7ff33; --text:#eef5ff; --soft:#a9bcd8; --hot:#ff9a2e; --glow:#ffc760; --hit:#62e6ff; --miss:#ff6fbf; --head:Chakra, "Segoe UI", system-ui, sans-serif; color-scheme:dark }
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:15.5px/1.45 system-ui, "Segoe UI", Roboto, sans-serif }
+body { overflow:hidden } #globe { position:fixed; inset:0; cursor:grab } #globe:active { cursor:grabbing }
+h1, h2, .big, button, .scores b, #hud { font-family:var(--head) }
+h1 { font-size:1.35rem; line-height:1.1; margin:0; font-weight:700; letter-spacing:.01em } h2 { font-size:1.12rem; margin:0; font-weight:700 } p { margin:0 } a { color:var(--glow) }
+.soft { color:var(--soft) } .small { font-size:.87rem } .num { font-variant-numeric:tabular-nums }
+.box { position:fixed; border-radius:18px; padding:18px; border:1px solid var(--line); background:linear-gradient(160deg, #10213dcc, #060c18d9 60%); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 20px 60px #000a, inset 0 1px 0 #bfe0ff2e }
+#side { top:18px; left:18px; width:348px; max-height:calc(100% - 138px); overflow:auto; scrollbar-width:thin; scrollbar-color:#3f5f8c transparent; display:grid; gap:15px }
+button, select { font-size:.95rem; font-weight:500; color:inherit; background:#8cc4ff12; border:1px solid var(--line); border-radius:10px; min-height:42px; padding:8px 12px; cursor:pointer; transition:background .2s, border-color .2s, box-shadow .2s, transform .2s }
+select { font-family:inherit; width:100% } option { background:#0b1526 } button:hover, select:hover { background:#8cc4ff24; border-color:#9fd0ff80 } button:active { transform:scale(.97) } :focus-visible { outline:2px solid #fff; outline-offset:2px }
+button.main { background:linear-gradient(120deg, #ffb648, #ff7f2a); border-color:#ffd08a; color:#1c0d00; font-weight:700; box-shadow:0 0 24px #ff8a2e55 } button:disabled { opacity:.45; cursor:default; box-shadow:none }
+[role=tablist] { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:13px; background:#0006 } [role=tab] { border-color:transparent; background:none } [role=tab][aria-selected=true] { background:#62e6ff22; border-color:#62e6ff88; box-shadow:0 0 18px #62e6ff2e }
+.big { font-size:2.5rem; line-height:1; font-weight:700 } .big small { font-size:.98rem; font-weight:500; color:var(--soft) }
+.gauge { display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:center } .gauge svg { width:92px; height:92px; overflow:visible } .gauge circle { fill:none; stroke-width:7; stroke:#8cc4ff1f } .gauge .arc { stroke:var(--hit); stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; filter:drop-shadow(0 0 6px #62e6ff99); transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1) }
+.gauge text { font:700 25px var(--head); fill:var(--text); text-anchor:middle } .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+#place > *, #duel > *, #yearbox > * { animation:in .45s cubic-bezier(.2,.8,.2,1) both } @keyframes in { from { opacity:0; transform:translateY(8px) } }
+dl { display:grid; grid-template-columns:1fr auto; gap:5px 12px; margin:0; font-size:.92rem } dt { color:var(--soft) } dd { margin:0; text-align:right; font-variant-numeric:tabular-nums } dd b { color:var(--glow); font-family:var(--head) }
+.key { display:grid; gap:6px } .key div { display:flex; gap:9px; align-items:center } .dot { width:4px; height:14px; border-radius:2px; flex:none; box-shadow:0 0 8px currentColor; background:currentColor; margin:0 4px } .plate { width:12px; height:0; border-top:2px solid #8fdcff; flex:none; opacity:.8 }
+.ramp { height:8px; border-radius:5px; flex:1; background:linear-gradient(90deg,#5b2a12,#b4500f,#f08a1d,#ffc04a,#fff1c2); box-shadow:0 0 14px #f08a1d55 }
+.warn { border-left:3px solid var(--glow); padding-left:10px; font-size:.88rem } label { cursor:pointer } input { accent-color:var(--hit); width:17px; height:17px; margin:0 }
+#time { left:50%; transform:translateX(-50%); bottom:18px; width:min(820px, calc(100% - 36px)); padding:12px 20px 14px }
+#years { position:relative; display:grid; grid-template-columns:64px repeat(10, 1fr); align-items:center } #years button { border:0; background:none; padding:0; min-height:46px; font-size:.95rem; color:var(--soft); position:relative; padding-top:20px }
+#years button::before { content:""; position:absolute; left:50%; top:9px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:#1a3358; border:2px solid #6fa8e0; transition:.3s } #years button:hover { color:#fff } #years button:hover::before { transform:scale(1.25) }
+#years [aria-pressed=true] { color:#fff; font-weight:700 } #years [aria-pressed=true]::before { background:var(--glow); border-color:#fff; box-shadow:0 0 18px 4px #ffb84aaa; transform:scale(1.3) } #years .next::before { border-color:var(--hot); border-style:dashed }
+#years #play { padding:0; width:44px; min-height:44px; border-radius:50%; background:#62e6ff1c; border:1px solid #62e6ff77; color:#fff; font-size:1rem } #years #play::before { display:none }
+#rail { position:absolute; left:calc(64px + (100% - 64px) / 20); right:calc((100% - 64px) / 20); top:13px; height:2px; background:#6fa8e044 } #rail i { display:block; height:100%; width:0; background:linear-gradient(90deg, #62e6ff55, var(--hit)); box-shadow:0 0 10px var(--hit) }
+#hud { position:fixed; right:24px; top:22px; text-align:right; color:var(--soft); font-size:.9rem; line-height:1.5; pointer-events:none; font-variant-numeric:tabular-nums } #hud b { display:block; color:#fff; font-size:1.7rem; line-height:1.1 }
+#zoom { position:fixed; right:22px; top:50%; transform:translateY(-50%); display:grid; gap:8px } #zoom button { width:46px; height:46px; padding:0; border-radius:14px; font-size:1.4rem; line-height:1; background:linear-gradient(160deg, #10213dcc, #060c18d9); backdrop-filter:blur(12px) }
+.scores { display:grid; grid-template-columns:1fr 1fr; gap:8px } .scores div { background:#8cc4ff12; border:1px solid var(--line); border-radius:12px; padding:12px } .scores b { display:block; font-size:2.1rem; line-height:1.05 }
+.tip { background:#071020ee; border:1px solid var(--line); border-radius:10px; padding:8px 11px; font:14px/1.35 system-ui, sans-serif; max-width:240px }
+#load { position:fixed; inset:0; display:grid; place-items:center; background:var(--bg); z-index:9; transition:opacity .8s; font-family:var(--head) } #load.off { opacity:0; pointer-events:none } [hidden] { display:none !important }
+#flat { position:fixed; inset:0; width:100%; height:100%; object-fit:contain } footer { font-size:.79rem; color:var(--soft) }
+@media (max-width:760px) {
+  #side { top:auto; bottom:92px; left:8px; right:8px; width:auto; max-height:44%; padding:14px; gap:11px } body.duel #side { bottom:8px; max-height:48% } #time { bottom:8px; width:calc(100% - 16px); padding:6px 8px }
+  #years { grid-template-columns:46px repeat(10, 1fr) } #years button { font-size:.72rem } #rail { left:calc(46px + (100% - 46px) / 20); right:calc((100% - 46px) / 20) } #years #play { width:38px; min-height:38px }
+  h1 { font-size:1.1rem } #side .intro { display:none } #zoom { right:10px; top:26% } #zoom button { width:44px; height:44px } #hud { top:10px; right:14px; font-size:.78rem } #hud b { font-size:1.25rem }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important } }
+</style>
+</head>
+<body>
+<div id="load"><p>Loading the globe…</p></div>
+<div id="globe" aria-label="Interactive globe with earthquake risk"></div>
+<main id="side" class="box">
+  <header>
+    <h1>Earthquake Risk Forecaster</h1>
+    <p class="soft small intro" style="margin-top:6px">Which parts of the world will probably have a magnitude 5.5+ earthquake in a year? Each map was made using only earlier years.</p>
+  </header>
+  <div role="tablist" aria-label="Mode"><button role="tab" id="t0" aria-selected="true" aria-controls="p0">Explore</button><button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">You vs the map</button></div>
+  <section id="p0" role="tabpanel" aria-labelledby="t0" style="display:grid;gap:14px">
+    <div id="yearbox" aria-live="polite"></div>
+    <div class="row"><select id="city" aria-label="Check a city"><option value="">Check a city…</option></select></div>
+    <div id="place" aria-live="polite"><p class="soft small">Or tap anywhere on the globe.</p></div>
+    <div class="key small"><div><span class="soft">1%</span><span class="ramp"></span><span class="soft">80% a year</span></div>
+      <div><i class="dot" style="color:var(--hit)"></i>earthquake inside the riskiest 5% of the map</div><div><i class="dot" style="color:var(--miss)"></i>earthquake outside it</div>
+      <label class="row"><input type="checkbox" id="plates" checked><i class="plate"></i>tectonic plate boundaries</label></div>
+  </section>
+  <section id="p1" role="tabpanel" aria-labelledby="t1" hidden style="display:grid;gap:12px"><div id="duel" aria-live="polite" style="display:grid;gap:12px"></div></section>
+  <footer>A research project, not a warning system. A low number does not mean safe. Official information: <a href="https://earthquake.usgs.gov">USGS</a>.<br>
+    <a href="https://github.com/azizulabedinazmi/Earthquake-Risk-Forecaster">Paper and code</a> · <a href="https://www.kaggle.com/code/azizulabedinazmi/earthquake-risk-forecaster">Notebook</a> · by Azizul Abedin Azmi<br>Imagery: NASA. Plates: Bird (2003), Ahlenius.</footer>
+</main>
+<nav id="time" class="box" aria-label="Year"><div id="years"></div></nav>
+<div id="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><button id="zall" aria-label="Whole globe" title="Whole globe" style="font-size:1.05rem">◯</button></div>
+<div id="hud" aria-hidden="true"></div>
+<script src="globe.gl.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), NR = 90, NC = 180, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = () => innerWidth <= 760
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const u16 = b => new Uint16Array(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer)
+const cellOf = (la, lo) => Math.min(NR - 1, Math.max(0, Math.floor((la + 90) / 2))) * NC + ((Math.floor((lo + 180) / 2) % NC) + NC) % NC
+const CITIES = {'Anchorage':[61.2,-149.9],'Athens':[38,23.7],'Auckland':[-36.8,174.8],'Bangkok':[13.8,100.5],'Beijing':[39.9,116.4],'Bogotá':[4.7,-74.1],'Cairo':[30,31.2],'Chittagong':[22.4,91.8],'Delhi':[28.6,77.2],'Dhaka':[23.8,90.4],
+'Guatemala City':[14.6,-90.5],'Istanbul':[41,29],'Jakarta':[-6.2,106.8],'Kathmandu':[27.7,85.3],'Lagos':[6.5,3.4],'Lima':[-12,-77],'Lisbon':[38.7,-9.1],'London':[51.5,-.1],'Los Angeles':[34.05,-118.2],'Manila':[14.6,121],
+'Mexico City':[19.4,-99.1],'Mumbai':[19.1,72.9],'New York':[40.7,-74],'Paris':[48.9,2.4],'Port-au-Prince':[18.5,-72.3],'Quito':[-.2,-78.5],'Reykjavik':[64.1,-21.9],'Rome':[41.9,12.5],'San Francisco':[37.8,-122.4],'Santiago':[-33.4,-70.7],
+'São Paulo':[-23.6,-46.6],'Seattle':[47.6,-122.3],'Singapore':[1.35,103.8],'Sydney':[-33.9,151.2],'Taipei':[25,121.6],'Tashkent':[41.3,69.2],'Tehran':[35.7,51.4],'Tokyo':[35.7,139.7],'Vancouver':[49.3,-123.1],'Wellington':[-41.3,174.8]}
+let D, G, yi, timer = 0, shown = [], mode = 0, pins = [], duelYear, done = false, spot = null
+
+// ---------- the risk glows on two shells above the satellite globe; changing year fades one into the other ----------
+const TW = 1440, TH = 720, STOPS = [[91,42,18],[180,80,15],[240,138,29],[255,192,74],[255,241,194]]
+const heat = z => { const t = Math.min(3.999, z * 4), i = t | 0, f = t - i; return STOPS[i].map((a, k) => a + (STOPS[i + 1][k] - a) * f) }
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), {width: w, height: h})
+const layers = []; let front = 0, raf = 0, flat = null
+function draw(cv, i) {
+  const c = cv.getContext('2d'); c.clearRect(0, 0, TW, TH); if (i == null) return
+  const s = canvas(NC + 4, NR), x = s.getContext('2d'), im = x.createImageData(NC + 4, NR), p = D.p[i]
+  for (let r = 0; r < NR; r++) for (let k = 0; k < NC + 4; k++) {
+    const v = p[(NR - 1 - r) * NC + (k - 2 + NC) % NC] / 65535, z = Math.min(1, Math.max(0, (Math.log10(Math.max(v, 1e-6)) + 2) / 1.9)), o = (r * (NC + 4) + k) * 4, q = heat(z)
+    im.data[o] = q[0]; im.data[o + 1] = q[1]; im.data[o + 2] = q[2]; im.data[o + 3] = Math.min(.9, z * 2.2) * 255 }
+  x.putImageData(im, 0, 0); c.imageSmoothingQuality = 'high'; c.drawImage(s, 2, 0, NC, NR, 0, 0, TW, TH)
+}
+function shells() { // reuse the classes of the globe's own mesh, so no second copy of three.js is needed
+  const mat = G.globeMaterial(); let mesh; G.scene().traverse(o => { if (o.material === mat) mesh = o }); if (!mesh || !mat.map) return false
+  mat.emissive.set('#ffffff'); mat.emissiveMap = mat.map; mat.emissiveIntensity = .34; mat.bumpScale = 9; mat.needsUpdate = true
+  for (const k of [1.0012, 1.0022]) {
+    const cv = canvas(TW, TH), t = new mat.map.constructor(cv); t.colorSpace = mat.map.colorSpace; t.anisotropy = 8; t.needsUpdate = true
+    const m = new mat.constructor({map: t, emissiveMap: t, emissive: 0xffffff, color: 0x000000, transparent: true, opacity: 0, depthWrite: false}), o = new mesh.constructor(mesh.geometry, m)
+    o.scale.setScalar(k); o.rotation.copy(mesh.rotation); o.raycast = () => {}; mesh.parent.add(o); layers.push({cv, t, m}) }
+  return true
+}
+function paint(i) {
+  if (flat) { const c = flat.getContext('2d'), r = canvas(TW, TH); draw(r, i); c.drawImage(flat.base, 0, 0, TW, TH); return c.drawImage(r, 0, 0) }
+  if (!layers.length) return
+  const a = layers[front], b = layers[front = 1 - front]; draw(b.cv, i); b.t.needsUpdate = true; cancelAnimationFrame(raf)
+  const t0 = performance.now(), from = a.m.opacity, ms = calm ? 1 : 900
+  const step = t => { const u = Math.min(1, Math.max(0, t - t0) / ms), e = u * u * (3 - 2 * u); b.m.opacity = e; a.m.opacity = from * (1 - e); if (u < 1) raf = requestAnimationFrame(step) }; raf = requestAnimationFrame(step)
+}
+
+// ---------- years ----------
+const top5 = i => D.top[i] ??= (() => { const o = [...D.p[i].keys()].sort((a, b) => D.p[i][b] - D.p[i][a]), r = new Uint16Array(NR * NC); o.forEach((c, k) => r[c] = k + 1); return r })()
+const say = d => new Date(Date.UTC(D.now, 0, d)).toLocaleDateString('en', {day: 'numeric', month: 'long', timeZone: 'UTC'})
+function setYear(i, play = !calm) {
+  stop(); yi = i; const y = D.years[i], last = i === D.years.length - 1; D.now = y
+  document.querySelectorAll('#years [data-i]').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i)); paint(i)
+  $('#yearbox').innerHTML = last ? `<p class="big">${y} <small>not scored yet</small></p><p class="small" style="margin-top:8px">Published in December 2026, before the year began. The map expects about ${D.expected} cells to be hit. In January 2028 anyone can check it.</p>`
+    : `<div class="gauge"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="40"/><circle class="arc" cx="46" cy="46" r="40" stroke-dasharray="251.3" stroke-dashoffset="251.3"/><text x="46" y="55">${Math.round(D.capture[i] * 100)}%</text></svg><p class="small">of the cells hit in ${y}${y === 2026 ? ' (to 22 December)' : ''} were inside the riskiest 5% of the map. Simply counting past earthquakes does about as well.</p></div>`
+  if (!last) requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('.arc'); if (c) c.style.strokeDashoffset = 251.3 * (1 - D.capture[i]) }))
+  const all = D.quakes.filter(q => q[3] === y); shown = []; G.pointsData([]).ringsData([])
+  if (last) { prog(0); hud(y, 'forecast') } else if (!play) { shown = all; G.pointsData(all); prog(1); hud(y, `${all.length} earthquakes`) }
+  else { let day = 0; const tick = () => { day += 3; const fresh = all.filter(q => q[4] <= day && q[4] > day - 3)
+      if (fresh.length) { shown = shown.concat(fresh); G.pointsData(shown) } G.ringsData(all.filter(q => q[2] >= 6.5 && q[4] <= day && q[4] > day - 40)); prog(day / 366); hud(y, say(Math.min(day, 365)), `${shown.length} earthquakes`)
+      if (day >= 366) { stop(); G.ringsData([]) } }; timer = setInterval(tick, 90) }
+  icon(); $('#play').disabled = last; if (spot) card(...spot)
+}
+function stop() { clearInterval(timer); timer = 0; icon() }
+const icon = () => { const b = $('#play'); if (b) { b.textContent = timer ? '❚❚' : '▶'; b.setAttribute('aria-label', timer ? 'Pause' : 'Play the year') } }
+const prog = f => $('#rail i').style.width = 100 * Math.min(yi + (yi < D.years.length - 1 ? f : 0), 9) / 9 + '%'
+const hud = (a, ...b) => $('#hud').innerHTML = `<b>${a}</b>${b.join('<br>')}`
+
+// ---------- a place ----------
+function card(la, lo, name) {
+  spot = [la, lo, name]; const c = cellOf(la, lo), p = D.p[yi][c] / 65535, rank = top5(yi)[c], n = D.ever[c], y = D.years[yi]
+  const odds = p < .0005 ? 'under 1 in 2,000' : p >= .4 ? `${Math.round(p * 100)}%` : `about 1 in ${Math.round(1 / p).toLocaleString('en')}`
+  $('#place').innerHTML = `<h2>${name ? esc(name) : `${Math.abs(la).toFixed(1)}°${la < 0 ? 'S' : 'N'}, ${Math.abs(lo).toFixed(1)}°${lo < 0 ? 'W' : 'E'}`}</h2>
+    <dl style="margin:8px 0"><dt>Chance of an M5.5+ in ${y}</dt><dd><b>${odds}</b></dd><dt>Risk rank of 16,200 cells</dt><dd>${rank.toLocaleString('en')}${rank <= 810 ? ' (top 5%)' : ''}</dd>
+    <dt>M5.5+ here, 1973 to 2026</dt><dd>${n || 'none'}</dd>${n ? `<dt>Last one</dt><dd>${D.last[c]}</dd>` : ''}</dl>
+    ${n ? '' : '<p class="warn">No M5.5+ in this cell since 1973. The map cannot tell a quiet place from one that is only quiet for now.</p>'}<p class="soft small" style="margin-top:8px">For the 2° cell around this point, about 220 km across at the equator.</p>`
+}
+
+// ---------- you against the map ----------
+const near = c => { const r = c / NC | 0, k = c % NC, o = []; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (r + a >= 0 && r + a < NR) o.push((r + a) * NC + (k + b + NC) % NC); return o }
+const covered = cs => { const s = new Set(cs.flatMap(near)); return D.quakes.filter(q => q[3] === D.years[duelYear] && s.has(cellOf(q[0], q[1]))).length }
+function mapPins() { const p = D.p[duelYear], sc = Array.from(p, (_, c) => near(c).reduce((s, k) => s - Math.log(1 - Math.min(.999, p[k] / 65535)), 0)), used = new Set(), out = []
+  for (const c of [...sc.keys()].sort((a, b) => sc[b] - sc[a])) { if (near(c).some(k => used.has(k))) continue; near(c).forEach(k => used.add(k)); out.push(c); if (out.length === 10) break } return out }
+const mid = c => ({lat: (c / NC | 0) * 2 - 89, lng: c % NC * 2 - 179})
+const drawPins = theirs => G.polygonsData([...pins.map(c => [c, 1]), ...(theirs || []).map(c => [c, 0])].map(([c, me]) => { const {lat, lng} = mid(c), a = Math.max(-89.9, lat - 3), b = Math.min(89.9, lat + 3)
+  return {me, geometry: {type: 'Polygon', coordinates: [[[lng - 3, a], [lng - 3, b], [lng + 3, b], [lng + 3, a], [lng - 3, a]]]}} }))
+function newDuel() { stop(); done = false; pins = []; duelYear = Math.random() * 8 | 0; paint(null); G.pointsData([]).ringsData([]); drawPins(); duel() }
+function duel() {
+  const y = D.years[duelYear]
+  if (!done) { $('#duel').innerHTML = `<h2>Ten pins for ${y}</h2><p class="small">The heat map is hidden. Tap the globe where you think M5.5+ earthquakes hit in ${y}. Each pin covers a 6° square, up to 670 km across. Tap a pin to take it back.</p>
+      <p class="big num">${pins.length} <small>of 10 pins</small></p><div class="row"><button class="main" id="go" ${pins.length < 10 ? 'disabled' : ''}>See who wins</button><button id="undo" ${pins.length ? '' : 'disabled'}>Undo</button></div>`
+    $('#go').onclick = reveal; $('#undo').onclick = () => { pins.pop(); drawPins(); duel() } }
+}
+function reveal() {
+  done = true; const y = D.years[duelYear], theirs = mapPins(), a = covered(pins), b = covered(theirs), all = D.quakes.filter(q => q[3] === y)
+  paint(duelYear); drawPins(theirs); G.pointsData(all)
+  $('#duel').innerHTML = `<h2>${a > b ? 'You beat the map.' : a === b ? 'A draw.' : 'The map wins this one.'}</h2><div class="scores num"><div><b style="color:var(--hit)">${a}</b>your ten pins</div><div><b style="color:var(--glow)">${b}</b>the map's ten pins</div></div>
+    <p class="small">M5.5+ earthquakes covered, of ${all.length} in ${y}. The map chose its pins from data up to ${y - 1} only.</p><div class="row"><button class="main" id="again">Another year</button><button id="share">Copy my result</button></div>`
+  $('#again').onclick = newDuel
+  $('#share').onclick = async e => { const t = `I placed 10 pins on the globe and caught ${a} of the strong earthquakes of ${y}. The risk map caught ${b}. Your turn: https://earthquake-risk-forecaster.vercel.app`
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied' } catch { e.target.textContent = 'Copy blocked by the browser' } }
+}
+function setMode(m) { mode = m; document.body.classList.toggle('duel', !!m); [0, 1].forEach(k => { $('#t' + k).setAttribute('aria-selected', k === m); $('#t' + k).tabIndex = k === m ? 0 : -1; $('#p' + k).hidden = k !== m }); $('#time').hidden = $('#hud').hidden = m === 1; G.controls().autoRotate = false
+  if (m) newDuel(); else { G.polygonsData([]); setYear(yi ?? D.years.length - 1, false) } }
+function click(la, lo) { G.controls().autoRotate = false
+  if (!mode) { $('#city').value = ''; return card(la, lo) } if (done) return
+  const c = cellOf(la, lo), i = pins.findIndex(p => near(p).includes(c)); if (i >= 0) pins.splice(i, 1); else if (pins.length < 10) pins.push(c); drawPins(); duel() }
+
+// ---------- start ----------
+Promise.all(['data.json', 'plates.json'].map(f => fetch(f).then(r => r.json()))).then(async ([d, plates]) => {
+  D = d; D.p = D.p.map(u16); D.ever = u16(D.ever); D.last = u16(D.last); D.top = []; const img = phone() ? 'earth_2k.jpg' : 'earth_4k.jpg'
+  D.quakes.forEach(q => q.in = top5(D.years.indexOf(q[3]))[cellOf(q[0], q[1])] <= 810)
+  try {
+    G = Globe({animateIn: false})($('#globe')).backgroundColor('#03060d').backgroundImageUrl('sky.jpg').globeImageUrl(img).bumpImageUrl('relief.jpg').showAtmosphere(true).atmosphereColor('#6cc3ff').atmosphereAltitude(.19)
+      .pathsData(plates).pathPoints(l => l).pathPointLat(p => p[1]).pathPointLng(p => p[0]).pathPointAlt(.0035).pathColor(() => 'rgba(143,220,255,.42)').pathTransitionDuration(0)
+      .pointLat(q => q[0]).pointLng(q => q[1]).pointAltitude(q => .012 + (q[2] - 5.5) * .075).pointRadius(q => .15 + (q[2] - 5.5) * .07).pointColor(q => q.in ? '#62e6ff' : '#ff6fbf').pointsTransitionDuration(calm ? 0 : 700).pointResolution(8)
+      .pointLabel(q => `<div class="tip"><b>M${q[2].toFixed(1)}</b> ${esc(q[5])}<br>${say(q[4])}</div>`)
+      .ringLat(q => q[0]).ringLng(q => q[1]).ringColor(q => t => `rgba(${q.in ? '98,230,255' : '255,111,191'},${(1 - t) ** 1.6})`).ringResolution(96).ringMaxRadius(q => 3 + (q[2] - 6.5) * 5).ringPropagationSpeed(4).ringRepeatPeriod(600)
+      .polygonCapColor(o => o.me ? 'rgba(127,227,255,.34)' : 'rgba(255,192,74,.26)').polygonSideColor(() => 'rgba(0,0,0,0)').polygonStrokeColor(o => o.me ? '#7fe3ff' : '#ffc04a').polygonAltitude(.008).polygonsTransitionDuration(0)
+    G.globeMaterial().shininess = 6; G.controls().enableDamping = true; G.controls().dampingFactor = .06
+    const fit = () => { G.width(innerWidth).height(innerHeight).globeOffset(phone() ? [0, -innerHeight * .24] : [Math.min(170, innerWidth * .1), -30]) }; addEventListener('resize', fit); fit()
+    G.pointOfView({lat: 30, lng: 60, altitude: calm ? 2.2 : 5}); setTimeout(() => G.pointOfView({lat: 12, lng: 125, altitude: phone() ? 3.6 : 2.15}, calm ? 0 : 2600), 150); const k = G.controls(); k.autoRotate = !calm; k.autoRotateSpeed = .55; $('#globe').addEventListener('pointerdown', () => k.autoRotate = false)
+    for (let n = 0; n < 200 && !shells(); n++) await new Promise(r => setTimeout(r, 50))
+  } catch (e) { // no WebGL: a flat map with the same data
+    console.warn(e); $('#globe').remove(); flat = canvas(TW, TH); flat.id = 'flat'; flat.base = new Image(); flat.base.src = 'earth_2k.jpg'; await flat.base.decode(); document.body.prepend(flat)
+    const any = new Proxy(() => any, {get: () => any, apply: () => any, set: () => true}); G = any; $('#t1').disabled = true
+  }
+  $('#years').innerHTML = '<div id="rail"><i></i></div><button id="play"></button>' + D.years.map((y, i) => `<button data-i="${i}" class="${y === 2027 ? 'next' : ''}" aria-pressed="false">${y}</button>`).join('')
+  $('#years').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'play') timer ? stop() : setYear(yi, true); else setYear(+b.dataset.i) }
+  $('#city').innerHTML += Object.keys(CITIES).map(c => `<option>${c}</option>`).join('')
+  $('#city').onchange = e => { const c = CITIES[e.target.value]; if (!c) return; G.controls().autoRotate = false; G.pointOfView({lat: c[0], lng: c[1], altitude: phone() ? 3 : 1.5}, calm ? 0 : 1500); card(...c, e.target.value) }
+  $('#t0').onclick = () => setMode(0); $('#t1').onclick = () => setMode(1)
+  $('[role=tablist]').onkeydown = e => { if (/Arrow/.test(e.key) && !$('#t1').disabled) { setMode(1 - mode); $('#t' + mode).focus() } }
+  // The library reads the pointer one frame late, so quick taps were lost. This uses the exact point.
+  if (!flat) { let d = null; const g = $('#globe'); g.addEventListener('pointerdown', e => { d = d || !e.isPrimary ? 0 : [e.clientX, e.clientY] }); g.addEventListener('pointercancel', () => d = null)
+    g.addEventListener('pointerup', e => { const s = d; d = null; if (!s || e.button || Math.hypot(e.clientX - s[0], e.clientY - s[1]) > 8) return
+      const r = g.getBoundingClientRect(), c = G.toGlobeCoords(e.clientX - r.left, e.clientY - r.top); if (c) click(c.lat, c.lng) }) }
+  const zoom = f => { const v = G.pointOfView(); G.controls().autoRotate = false; G.pointOfView({altitude: f ? Math.min(5, Math.max(.25, v.altitude * f)) : phone() ? 3.6 : 2.15}, calm ? 0 : 500) }
+  $('#zin').onclick = () => zoom(.62); $('#zout').onclick = () => zoom(1.6); $('#zall').onclick = () => zoom(0); if (flat) $('#zoom').hidden = true
+  $('#plates').onchange = e => G.pathsData(e.target.checked ? plates : [])
+  setYear(D.years.length - 1, false); $('#load').classList.add('off'); setTimeout(() => $('#load').remove(), 900)
+}).catch(e => { console.error(e); $('#load').innerHTML = '<p>The map data did not load. Please reload the page.</p>' })
+</script>
+</body>
+</html>
