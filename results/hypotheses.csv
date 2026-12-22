@@ -1,0 +1,7 @@
+id,claim,value,lo,hi,passed
+H1,The riskiest 5% of cells hold at least 75% of the hits,0.806764,0.759476,0.844614,True
+H2,Trees beat counting by 2 points,0.004865,-0.000629,0.010265,False
+H3,Trees beat smoothed counting by 1 point,-0.001183,-0.00839,0.00634,False
+H4,Small earthquakes add 1 point,0.006859,-0.001328,0.015552,False
+H5,Aftershocks flatter the score by 5 points,0.028571,0.021546,0.035802,False
+H6,The degree grid flatters the score by 2 points,0.069773,0.050417,0.092683,True

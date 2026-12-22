@@ -79,4 +79,11 @@ before 2027 starts, with a checksum. It will be scored with the same rules when 
 
 ## Changes after 2026-12-23
 
-None yet.
+All made on 2026-12-23, after the first scoring run. None of them changed the outcome of a hypothesis.
+
+- **scikit-learn is pinned to 1.6.1**, the version on Kaggle. The first run on my computer used 1.10.0. There the settings search picked a leaf size of 50, not 200, and the
+  main model's capture was 80.5%, not 80.7%. With 1.10.0 the same two hypotheses pass and the same four fail.
+- **Smoothed features are rounded to nine decimals**, because rounding noise in the last digits differed between computers and moved a few numbers by 0.1 points.
+  Kaggle and my computer now give the same numbers and the same 2027 file.
+- **Added after seeing the results:** the breakdown by how often a cell was hit before, the list of missed M7+ earthquakes, and the ablations. The paper calls them
+  exploratory.
